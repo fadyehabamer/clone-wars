@@ -1,0 +1,335 @@
+/* The index of the challenge. One ink on one paper, like a carbon copy,
+   so the previews are the only full colour on the page. */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f5f6fb;
+  --ink: #1c2b9c;
+  --faded: #97a3e2;
+  --wash: #e4e8f8;
+  --marker: #ffe45c;
+  --on-marker: #1c2b9c;
+
+  --edge: clamp(1.25rem, 5vw, 4.5rem);
+  --step: 0.5rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101a66;
+    --ink: #eef0fc;
+    --faded: #5f6dc4;
+    --wash: #1a267f;
+    --marker: #ffe45c;
+    --on-marker: #101a66;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.skip {
+  position: absolute;
+  left: var(--edge);
+  top: -4rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--marker);
+  color: var(--on-marker);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* Masthead */
+
+.top {
+  padding: clamp(2.5rem, 8vw, 6rem) var(--edge) clamp(2rem, 5vw, 3.5rem);
+}
+
+/* The title is printed three times, each copy a little out of register. */
+.title {
+  position: relative;
+  z-index: 0;
+  width: fit-content;
+  font-size: clamp(3.75rem, 15.5vw, 13.5rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+.title::before,
+.title::after {
+  content: attr(data-copy);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  transform: translate(0.055em, 0.055em);
+}
+
+.title::after {
+  -webkit-text-stroke-color: var(--faded);
+  transform: translate(0.11em, 0.11em);
+  z-index: -2;
+}
+
+.top__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.top__lede {
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.top__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.count {
+  font-weight: 600;
+}
+
+/* Links that act */
+
+.go {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.go--main {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.go:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--faded);
+}
+
+.plain {
+  font-weight: 600;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
+}
+
+.plain:hover {
+  background: var(--marker);
+  color: var(--on-marker);
+}
+
+/* The list */
+
+.clones {
+  border-top: 2px solid var(--ink);
+}
+
+.clone {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 0.16fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(2.25rem, 5vw, 4rem) var(--edge);
+  border-bottom: 2px solid var(--ink);
+}
+
+.clone__number {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The preview sits on two copies of its own frame. */
+.clone__shot {
+  display: block;
+  margin: 0 calc(var(--step) * 2) calc(var(--step) * 2) 0;
+  border: 2px solid var(--ink);
+  background: var(--wash);
+  box-shadow:
+    var(--step) var(--step) 0 -2px var(--paper),
+    var(--step) var(--step) 0 0 var(--ink),
+    calc(var(--step) * 2) calc(var(--step) * 2) 0 -2px var(--paper),
+    calc(var(--step) * 2) calc(var(--step) * 2) 0 0 var(--faded);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clone__shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+}
+
+.clone__shot:hover {
+  --step: 0.8rem;
+  transform: translate(-0.3rem, -0.3rem);
+}
+
+.clone__name {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.clone__idea {
+  max-width: 44ch;
+  margin-top: 1rem;
+}
+
+.clone__facts {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--faded);
+  font-size: 0.9375rem;
+}
+
+.clone__facts div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.15rem 0;
+}
+
+.clone__facts dt {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.clone__facts dd {
+  font-weight: 600;
+}
+
+.clone__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.4rem;
+  margin-top: 1.5rem;
+}
+
+/* The slot for whatever comes next */
+
+.next {
+  padding: clamp(2rem, 4vw, 3rem) var(--edge);
+  border-bottom: 2px solid var(--ink);
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, var(--wash) 10px 12px);
+}
+
+.next p {
+  width: fit-content;
+  padding: 0.2rem 0.6rem;
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.empty {
+  padding: 3rem var(--edge);
+  font-weight: 600;
+}
+
+/* Foot */
+
+.foot {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 78ch;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--edge) clamp(3rem, 6vw, 5rem);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 56rem) {
+  .clone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .clone__number {
+    font-size: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .go,
+  .clone__shot {
+    transition: none;
+  }
+
+  .go:hover,
+  .clone__shot:hover {
+    transform: none;
+  }
+}

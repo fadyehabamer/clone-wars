@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101a66" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Front pages of famous websites, redesigned for practice. One folder per site, a new look each time."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://clone-wars-hub.vercel.app/" />
+    <meta property="og:title" content="Clone wars" />
+    <meta
+      property="og:description"
+      content="Front pages of famous websites, redesigned for practice. One folder per site, a new look each time."
+    />
+    <meta property="og:image" content="https://clone-wars-hub.vercel.app/hub/previews/real-madrid.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Clone wars: famous front pages, redesigned</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='9' width='19' height='19' fill='none' stroke='%2397a3e2' stroke-width='2'/%3E%3Crect x='4' y='4' width='19' height='19' fill='%231c2b9c'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="hub/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="hub/hub.css" />
+  </head>
+  <body>
+    <a class="skip" href="#clones">Skip to the clones</a>
+
+    <header class="top">
+      <h1 class="title" data-copy="Clone wars">Clone wars</h1>
+      <div class="top__row">
+        <p class="top__lede">Front pages of famous websites, redesigned for practice. A new look each time.</p>
+        <p class="top__facts">
+          <span class="count" id="count"></span>
+          <a class="go" href="https://github.com/fadyehabamer/clone-wars">All the code on GitHub</a>
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <ol class="clones" id="clones">
+        <li class="empty">
+          <noscript>
+            This list is drawn with JavaScript. Every clone is also listed in the
+            <a href="https://github.com/fadyehabamer/clone-wars#readme">README on GitHub</a>.
+          </noscript>
+        </li>
+      </ol>
+      <div class="next">
+        <p>The next one goes here.</p>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <p>
+        These are unofficial practice projects. They are not affiliated with or endorsed by the organisations whose
+        sites they reimagine, and every name and logo belongs to its owner.
+      </p>
+      <p>Nothing here sells, books or collects anything.</p>
+    </footer>
+
+    <script src="hub/clones.js"></script>
+    <script src="hub/hub.js"></script>
+  </body>
+</html>

@@ -11,3 +11,6 @@ dist
 
 # Post drafts and screenshots for sharing, kept out of the repository
 linkedin
+
+# Output of the index page build
+.site
