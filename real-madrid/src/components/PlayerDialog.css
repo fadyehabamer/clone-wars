@@ -4,11 +4,15 @@ html:has(.sheet[open]) {
   overflow: hidden;
 }
 
+/*
+  The sheet never grows past the screen. Its details scroll inside it when they
+  have to, and the buttons sit in a bar underneath that does not scroll.
+*/
 .sheet {
   width: min(56rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   padding: 0;
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid var(--acero);
   border-radius: 2.5rem;
   background: var(--blanco);
@@ -21,7 +25,10 @@ html:has(.sheet[open]) {
   -webkit-backdrop-filter: blur(6px);
 }
 
+/* Only while open: a closed dialog has to keep its display of none. */
 .sheet[open] {
+  display: flex;
+  flex-direction: column;
   animation: sheet-in 320ms var(--ease-out);
 }
 
@@ -32,18 +39,27 @@ html:has(.sheet[open]) {
   }
 }
 
+/* The top space is a margin, so the scrollbar starts below the rounded corner. */
 .sheet__inner {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.25rem, 3vw, 2.75rem);
-  padding: clamp(1rem, 2.5vw, 2rem);
+  min-height: 0;
+  margin-top: clamp(1rem, 2.5vw, 2rem);
+  padding: 0 clamp(1rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--acero) transparent;
 }
 
 /* The same upright stadium as the cards, this time in colour. */
 .sheet__frame {
   overflow: hidden;
   aspect-ratio: 4 / 5;
+  max-height: 60dvh;
   border-radius: var(--pill);
   background: var(--niebla);
 }
@@ -67,13 +83,16 @@ html:has(.sheet[open]) {
 
 .sheet__body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
+  min-width: 0;
   padding-right: clamp(0rem, 1.5vw, 1.25rem);
 }
 
+/* Follows the screen's height as well as its width, to save room on a short one. */
 .sheet__number {
   color: var(--morado);
-  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  font-size: clamp(3rem, min(2rem + 4vw, 12dvh), 5.5rem);
   font-weight: 800;
   line-height: 0.85;
 }
@@ -84,6 +103,7 @@ html:has(.sheet[open]) {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
@@ -102,16 +122,19 @@ html:has(.sheet[open]) {
   font-size: var(--text-s);
 }
 
+/* Two facts to a row, label over value, which halves the height of the list. */
 .sheet__facts {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
   margin: 0.75rem 0 0;
   border-top: 2px solid var(--tinta);
 }
 
 .sheet__facts > div {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 1rem;
+  align-content: start;
+  gap: 0.1rem;
   padding-block: 0.55rem;
   border-bottom: var(--rule);
 }
@@ -124,6 +147,7 @@ html:has(.sheet[open]) {
 .sheet__facts dd {
   margin: 0;
   font-weight: 650;
+  overflow-wrap: break-word;
 }
 
 .sheet__facts dd.figures {
@@ -138,9 +162,11 @@ html:has(.sheet[open]) {
 
 .sheet__nav {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.75rem;
+  padding: 0.9rem clamp(1rem, 2.5vw, 2rem);
+  border-top: var(--rule);
 }
 
 .sheet__close {
@@ -152,16 +178,53 @@ html:has(.sheet[open]) {
     border-radius: 2rem;
   }
 
+  /*
+    On a phone the photo sits beside the number and name instead of above
+    them. The body's children join this grid directly to make that possible.
+  */
   .sheet__inner {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 1.25rem;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 0.5rem 1rem;
+    margin-top: 1.25rem;
+    padding: 0 1.25rem 1.25rem;
   }
 
   .sheet__frame {
-    width: min(11rem, 55%);
+    grid-row: 1 / span 3;
+    max-height: none;
+  }
+
+  .sheet__blank {
+    font-size: 3.5rem;
   }
 
   .sheet__body {
-    padding-right: 0;
+    display: contents;
+  }
+
+  .sheet__body > * {
+    grid-column: 1 / -1;
+  }
+
+  .sheet__body > .sheet__number,
+  .sheet__body > .sheet__name,
+  .sheet__body > .sheet__role {
+    grid-column: 2;
+  }
+
+  /* Back to one fact a row, label beside value. */
+  .sheet__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet__facts > div {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1rem;
+  }
+
+  .sheet__nav {
+    padding: 0.75rem 1.25rem;
   }
 }

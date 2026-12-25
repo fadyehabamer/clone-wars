@@ -117,19 +117,20 @@ export function PlayerDialog({ player, onClose, onStep }: PlayerDialogProps) {
               <p className="sheet__note">{t.player.asOf(formatFullDate(facts.leagueAsOf, lang))}</p>
             </>
           )}
-
-          <div className="sheet__nav">
-            <button type="button" className="btn btn--line btn--small" onClick={() => onStep(-1)}>
-              {t.player.previous}
-            </button>
-            <button type="button" className="btn btn--line btn--small" onClick={() => onStep(1)}>
-              {t.player.next}
-            </button>
-            <button type="button" className="btn btn--solid btn--small sheet__close" onClick={close}>
-              {t.player.close}
-            </button>
-          </div>
         </div>
+      </div>
+
+      {/* Outside the scrolling part, so Close stays in reach on a short screen. */}
+      <div className="sheet__nav">
+        <button type="button" className="btn btn--line btn--small" onClick={() => onStep(-1)}>
+          {t.player.previous}
+        </button>
+        <button type="button" className="btn btn--line btn--small" onClick={() => onStep(1)}>
+          {t.player.next}
+        </button>
+        <button type="button" className="btn btn--solid btn--small sheet__close" onClick={close}>
+          {t.player.close}
+        </button>
       </div>
     </dialog>
   )

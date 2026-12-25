@@ -104,6 +104,8 @@
 
 .tickets__panel {
   display: grid;
+  /* A zero minimum, so the seat rows scroll inside the panel instead of widening it. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding: clamp(1.25rem, 2.4vw, 2rem);
 }
@@ -332,6 +334,7 @@
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4rem;
 }
 
@@ -342,8 +345,10 @@
 
 .field__select {
   width: 100%;
+  min-width: 0;
   min-height: 3rem;
   padding: 0.5rem 2.75rem 0.5rem 1.25rem;
+  text-overflow: ellipsis;
   border: 1.5px solid var(--acero);
   border-radius: var(--pill);
   background: var(--blanco)
@@ -386,6 +391,7 @@
   color: var(--plomo);
   font-size: var(--text-s);
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .block__price {
@@ -528,16 +534,30 @@
   text-align: center;
 }
 
+.seats {
+  min-width: 0;
+}
+
+/*
+  The padding leaves room for a chosen seat's growth and for focus rings, which
+  the scroll box would otherwise clip. The negative margin keeps the rows lined
+  up with the rest of the panel.
+*/
 .seats__scroll {
   display: grid;
   gap: 0.3rem;
+  margin: -0.4rem;
+  padding: 0.4rem;
   overflow-x: auto;
-  padding-bottom: 0.25rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--acero) transparent;
 }
 
+/* Seats shrink with the panel, so all fourteen fit without scrolling. */
 .seats__row {
   display: grid;
-  grid-template-columns: 1.25rem repeat(14, minmax(1.5rem, 1fr));
+  grid-template-columns: 1.25rem repeat(14, minmax(0, 1fr));
   align-items: center;
   gap: 0.25rem;
 }
@@ -673,6 +693,7 @@
 .stub__facts dd {
   margin: 0;
   font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .stub__note {
@@ -700,8 +721,10 @@
     margin-left: 0;
   }
 
+  /* Seats stay big enough to tap, and the rows scroll sideways inside the panel. */
   .seats__row {
     grid-template-columns: 1.25rem repeat(14, 1.75rem);
+    width: max-content;
   }
 
   .tickets__map,
