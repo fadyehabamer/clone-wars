@@ -1,0 +1,135 @@
+.clasico__lede {
+  max-width: 34rem;
+  margin-top: 0.9rem;
+  color: var(--plomo);
+}
+
+.tally {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* --v is the count, so each stadium takes its share of the row. They run out
+   from the left, one after another, when the row scrolls into view. */
+.tally__part {
+  display: grid;
+  flex: var(--v) 1 0;
+  align-content: center;
+  gap: 0.2rem;
+  min-width: 6.25rem;
+  padding: clamp(1rem, 2.4vw, 2rem) clamp(1rem, 3vw, 2.75rem);
+  border-radius: var(--pill);
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 1000ms var(--ease-out);
+  transition-delay: calc(var(--i) * 160ms);
+}
+
+.tally.is-in .tally__part {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+
+.tally__part--wins {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.tally__part--draws {
+  background: var(--niebla);
+}
+
+.tally__part--losses {
+  box-shadow: inset 0 0 0 2px var(--acero);
+}
+
+.tally__count {
+  font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.tally__label {
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.clasico__goals {
+  margin-top: 1.25rem;
+  color: var(--plomo);
+}
+
+.clasico__table {
+  width: 100%;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-collapse: collapse;
+}
+
+.clasico__table th,
+.clasico__table td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: var(--rule);
+  text-align: right;
+}
+
+.clasico__table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.clasico__table thead th,
+.clasico__table thead td {
+  border-bottom: 2px solid var(--tinta);
+  color: var(--plomo);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.clasico__table tbody th {
+  font-stretch: var(--regular);
+  font-weight: 650;
+}
+
+.clasico__table tbody td {
+  font-size: var(--text-l);
+  font-weight: 650;
+}
+
+/* The same three-way split, small, for each competition. */
+.clasico__table .split {
+  width: 34%;
+  padding-right: 0;
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+}
+
+.split__bar {
+  display: flex;
+  gap: 3px;
+  height: 0.8rem;
+}
+
+.split__bar span {
+  min-width: 0;
+  border-radius: var(--pill);
+}
+
+.split__wins {
+  background: var(--tinta);
+}
+
+.split__draws {
+  background: var(--acero);
+}
+
+.split__losses {
+  box-shadow: inset 0 0 0 1.5px var(--plomo);
+}
+
+@media (max-width: 44rem) {
+  .clasico__table .split {
+    display: none;
+  }
+
+  .tally__part {
+    padding: 0.9rem 0.9rem 0.9rem 1.1rem;
+  }
+}

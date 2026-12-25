@@ -1,0 +1,151 @@
+.legends {
+  --card: clamp(14.5rem, 62vw, 17rem);
+  padding-block: var(--section);
+  overflow-x: clip;
+}
+
+/* Default: a swipeable row under its heading. */
+
+.legends__intro {
+  padding-inline: var(--gutter);
+}
+
+.legends__lede {
+  max-width: 24rem;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+}
+
+.legends__hint {
+  display: none;
+}
+
+.legends__cards {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--acero) transparent;
+  padding-bottom: 1rem;
+}
+
+.legend-card {
+  flex: none;
+  width: var(--card);
+  scroll-snap-align: start;
+}
+
+/* An arch for each legend: a stadium cut in half. */
+.legend-card__frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--pill) var(--pill) 1.25rem 1.25rem;
+  background: var(--niebla);
+}
+
+.legend-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+}
+
+.legend-card__years {
+  margin-top: 0.9rem;
+  color: var(--morado);
+  font-size: var(--text-l);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.legend-card__name {
+  margin-top: 0.15rem;
+  font-size: 1.4375rem;
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.legend-card__story {
+  margin-top: 0.5rem;
+  color: var(--plomo);
+  font-size: var(--text-s);
+  line-height: 1.45;
+}
+
+.legend-card__stat {
+  margin-top: 0.55rem;
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+
+/* Pinned: the section holds still while the row travels sideways. */
+
+.legends:has([data-pinned]) {
+  padding-block: 0;
+}
+
+[data-pinned] .legends__sticky {
+  position: sticky;
+  top: 4.25rem;
+  display: flex;
+  align-items: center;
+  height: calc(100svh - 4.25rem);
+  overflow: clip;
+}
+
+[data-pinned] .legends__track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: max-content;
+  padding-inline: max(var(--gutter), calc((100vw - 90rem) / 2 + var(--gutter)));
+  will-change: transform;
+}
+
+[data-pinned] .legends__intro {
+  flex: none;
+  width: 22rem;
+  padding-inline: 0;
+}
+
+[data-pinned] .legends__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  color: var(--plomo);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+/* A stadium that fills as the row travels. */
+.legends__meter {
+  position: relative;
+  overflow: hidden;
+  width: 7rem;
+  height: 0.5rem;
+  border-radius: var(--pill);
+  background: var(--niebla);
+}
+
+.legends__meter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--pill);
+  background: var(--morado);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+[data-pinned] .legends__cards {
+  margin-top: 0;
+  padding: 0;
+  overflow: visible;
+}

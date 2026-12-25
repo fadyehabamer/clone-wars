@@ -1,0 +1,711 @@
+.tickets {
+  /* Price scale: the dearer the block, the deeper the navy. */
+  --cat-a: #0a1e5a;
+  --cat-b: #33488a;
+  --cat-c: #5b6ea8;
+  --cat-d: #9aa8cb;
+  --cat-e: #cbd3e7;
+  /* The seat-view sketch keeps its own colours in both themes. */
+  --view-ground: #0a1e5a;
+  --view-turf: #ffffff;
+  --view-turf-alt: #dfe5f1;
+  background: var(--niebla);
+}
+
+/* At night the scale turns over: the dearer the block, the brighter it is. */
+[data-theme='night'] .tickets {
+  --cat-a: #f4f6fc;
+  --cat-b: #b9c4e6;
+  --cat-c: #7f90c7;
+  --cat-d: #4d60a0;
+  --cat-e: #2c3d7a;
+}
+
+[data-theme='night'] .field__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23f4f6fc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.tickets__lede {
+  max-width: 30rem;
+  margin-top: 0.9rem;
+  color: var(--plomo);
+}
+
+/* Match picker */
+
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pick {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 7rem;
+  padding: 0.55rem 1.25rem;
+  border: 1.5px solid var(--acero);
+  border-radius: var(--pill);
+  background: var(--blanco);
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.pick:hover {
+  border-color: var(--tinta);
+}
+
+.pick:focus-visible {
+  border-radius: var(--pill);
+}
+
+.pick__name {
+  font-weight: 700;
+}
+
+.pick__date {
+  color: var(--plomo);
+  font-size: var(--text-s);
+  font-weight: 550;
+}
+
+.pick[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.pick[aria-pressed='true'] .pick__date {
+  color: color-mix(in srgb, var(--blanco) 75%, transparent);
+}
+
+/* Layout */
+
+.tickets__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.tickets__map,
+.tickets__panel {
+  border-radius: 2rem;
+  background: var(--blanco);
+}
+
+.tickets__map {
+  padding: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.tickets__panel {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+/* The bowl */
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map__bowl {
+  fill: none;
+  stroke: var(--acero);
+  stroke-width: 2;
+}
+
+.map__pitch > * {
+  fill: none;
+  stroke: var(--acero);
+  stroke-width: 1.5;
+}
+
+.map__pitch > rect:first-child {
+  fill: var(--niebla);
+}
+
+/* Tiers rise from the pitch outwards when the map scrolls into view. */
+.map__ring {
+  opacity: 0;
+  transform: scale(0.9);
+  transform-origin: 500px 350px;
+  transition:
+    opacity 600ms ease,
+    transform 900ms var(--ease-out);
+}
+
+.is-in .map__ring {
+  opacity: 1;
+  transform: none;
+}
+
+.map__section {
+  stroke: var(--blanco);
+  stroke-width: 3;
+  cursor: pointer;
+}
+
+.map__section--A {
+  fill: var(--cat-a);
+}
+
+.map__section--B {
+  fill: var(--cat-b);
+}
+
+.map__section--C {
+  fill: var(--cat-c);
+}
+
+.map__section--D {
+  fill: var(--cat-d);
+}
+
+.map__section--E {
+  fill: var(--cat-e);
+}
+
+/* Sold-out blocks take the hatch pattern as an inline fill. */
+.map__section[data-unavailable] {
+  cursor: not-allowed;
+}
+
+.map__sold-ground {
+  fill: var(--blanco);
+}
+
+.map__sold-line {
+  stroke: var(--acero);
+  stroke-width: 3;
+}
+
+.map__selected,
+.map__active {
+  pointer-events: none;
+}
+
+.map__selected {
+  fill: var(--morado);
+  stroke: var(--blanco);
+  stroke-width: 3;
+}
+
+/* A pin on the chosen block, so the choice does not rest on colour alone. */
+.map__pin {
+  fill: var(--blanco);
+  stroke: var(--tinta);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.map__active {
+  fill: none;
+  stroke: var(--morado);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.map__numbers {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease 600ms;
+}
+
+.is-in .map__numbers {
+  opacity: 1;
+}
+
+.map__number {
+  fill: var(--blanco);
+  font-size: 12.5px;
+  font-stretch: var(--narrow);
+  font-weight: 650;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.map__number--D,
+.map__number--E,
+.map__number[data-unavailable] {
+  fill: var(--tinta);
+}
+
+.map__number[data-unavailable] {
+  opacity: 0.55;
+}
+
+.map__crest {
+  pointer-events: none;
+}
+
+.map__stand {
+  fill: var(--plomo);
+  font-size: 17px;
+  font-weight: 650;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* What the pointer is on */
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 3.25rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--pill);
+  background: var(--niebla);
+  font-size: var(--text-s);
+}
+
+.readout__id {
+  font-size: var(--text-xl);
+  font-weight: 750;
+  line-height: 1;
+}
+
+.readout__end {
+  margin-left: auto;
+  font-weight: 650;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.9rem;
+  padding-inline: 0.5rem;
+  color: var(--plomo);
+  font-size: var(--text-s);
+  font-weight: 550;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend__swatch {
+  width: 1.5rem;
+  height: 0.8rem;
+  border-radius: var(--pill);
+}
+
+.legend__swatch--A {
+  background: var(--cat-a);
+}
+
+.legend__swatch--B {
+  background: var(--cat-b);
+}
+
+.legend__swatch--C {
+  background: var(--cat-c);
+}
+
+.legend__swatch--D {
+  background: var(--cat-d);
+}
+
+.legend__swatch--E {
+  background: var(--cat-e);
+}
+
+.legend__swatch--sold {
+  border: 1px solid var(--acero);
+  background: repeating-linear-gradient(45deg, var(--blanco) 0 3px, var(--acero) 3px 5px);
+}
+
+/* Block chooser */
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field__label {
+  font-size: var(--text-s);
+  font-weight: 650;
+}
+
+.field__select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 2.75rem 0.5rem 1.25rem;
+  border: 1.5px solid var(--acero);
+  border-radius: var(--pill);
+  background: var(--blanco)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%230a1e5a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 1.1rem center / 0.75rem;
+  color: var(--tinta);
+  font: inherit;
+  font-size: var(--text-s);
+  appearance: none;
+}
+
+.field__select:hover {
+  border-color: var(--tinta);
+}
+
+.field__select:focus-visible {
+  border-radius: var(--pill);
+}
+
+.tickets__empty {
+  color: var(--plomo);
+}
+
+.block {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: var(--rule);
+}
+
+.block__id {
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.block__where {
+  color: var(--plomo);
+  font-size: var(--text-s);
+  line-height: 1.4;
+}
+
+.block__price {
+  color: var(--plomo);
+  font-size: var(--text-s);
+  text-align: right;
+}
+
+.block__price .figures {
+  display: block;
+  color: var(--tinta);
+  font-size: var(--text-xl);
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+/* The view from the block */
+
+.view {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.view__sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.75rem;
+  background: var(--view-ground);
+}
+
+.view__turf {
+  fill: var(--view-turf);
+}
+
+.view__turf--alt {
+  fill: var(--view-turf-alt);
+}
+
+.view__line,
+.view__goal-edge,
+.view__goal {
+  fill: none;
+  stroke: var(--view-ground);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Goals are white with a navy edge, so they show against turf and stands alike. */
+.view__goal-edge {
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.view__goal {
+  stroke: var(--view-turf);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.view__caption {
+  display: grid;
+  gap: 0.1rem;
+  color: var(--plomo);
+  font-size: var(--text-xs);
+}
+
+.view__caption strong {
+  color: var(--tinta);
+  font-size: var(--text-s);
+  font-weight: 650;
+}
+
+/* Pick for me */
+
+.best {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.best__label {
+  font-size: var(--text-s);
+  font-weight: 650;
+}
+
+.best__counts {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.best__count {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1.5px solid var(--acero);
+  border-radius: 50%;
+  background: var(--blanco);
+  font-size: var(--text-m);
+  font-weight: 700;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.best__count:hover {
+  border-color: var(--morado);
+  background: var(--lila);
+  color: var(--morado);
+}
+
+.best__count:focus-visible {
+  border-radius: 50%;
+}
+
+.best__none {
+  flex-basis: 100%;
+  color: var(--morado);
+  font-size: var(--text-s);
+  font-weight: 550;
+}
+
+.best__none:empty {
+  display: none;
+}
+
+/* Seats */
+
+.seats__pitch {
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 1rem;
+  border-radius: var(--pill);
+  background: var(--niebla);
+  color: var(--plomo);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+.seats__scroll {
+  display: grid;
+  gap: 0.3rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.seats__row {
+  display: grid;
+  grid-template-columns: 1.25rem repeat(14, minmax(1.5rem, 1fr));
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.seats__label {
+  color: var(--plomo);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.seat {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid var(--tinta);
+  border-radius: 42% 42% 26% 26%;
+  background: var(--blanco);
+  transition:
+    background-color 120ms ease,
+    transform 120ms ease;
+}
+
+.seat:hover:not(:disabled) {
+  background: var(--lila);
+  border-color: var(--morado);
+}
+
+.seat:focus-visible {
+  border-radius: 42% 42% 26% 26%;
+  outline-offset: 2px;
+}
+
+.seat[aria-pressed='true'] {
+  border-color: var(--morado);
+  background: var(--morado);
+  transform: scale(1.08);
+}
+
+.seat:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.seat[data-taken] {
+  border-color: transparent;
+  background: var(--acero);
+  opacity: 0.6;
+}
+
+/* Basket */
+
+.basket {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.basket__hint {
+  color: var(--plomo);
+  font-size: var(--text-s);
+}
+
+.basket__list {
+  display: grid;
+  gap: 0.3rem;
+  font-size: var(--text-s);
+}
+
+.basket__list li,
+.basket__total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.basket__total {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--tinta);
+  font-size: var(--text-l);
+  font-weight: 750;
+}
+
+.basket__go {
+  width: 100%;
+}
+
+.basket__go:disabled {
+  border-color: var(--acero);
+  background: var(--acero);
+  color: var(--blanco);
+  cursor: not-allowed;
+}
+
+/* Confirmation, shaped like a ticket stub */
+
+.stub {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+}
+
+.stub__crest {
+  width: 3rem;
+  height: auto;
+}
+
+.stub__title {
+  font-size: var(--text-xl);
+  font-stretch: var(--wide);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.stub__facts {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  border-top: 2px solid var(--tinta);
+}
+
+.stub__facts > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px dashed var(--acero);
+}
+
+.stub__facts dt {
+  color: var(--plomo);
+  font-size: var(--text-s);
+}
+
+.stub__facts dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.stub__note {
+  padding: 0.75rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--lila);
+  color: var(--morado);
+  font-size: var(--text-s);
+  font-weight: 550;
+}
+
+@media (max-width: 64rem) {
+  .tickets__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The map stands upright on phones, north at the top. */
+  .map__stand {
+    font-size: 30px;
+  }
+
+  .readout__end {
+    margin-left: 0;
+  }
+
+  .seats__row {
+    grid-template-columns: 1.25rem repeat(14, 1.75rem);
+  }
+
+  .tickets__map,
+  .tickets__panel {
+    border-radius: 1.5rem;
+  }
+}

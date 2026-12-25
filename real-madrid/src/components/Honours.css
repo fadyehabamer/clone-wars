@@ -1,0 +1,58 @@
+.honours {
+  background: var(--panel);
+  color: var(--on-panel);
+}
+
+.honours__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.honours__lede {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  color: color-mix(in srgb, var(--on-panel) 78%, transparent);
+  font-size: 1.0625rem;
+}
+
+/* One stadium for every season the cup came home. They light up in order as the
+   list scrolls in: --p runs 0 to 1, --on is each year's own 0 to 1. */
+.honours__years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.year {
+  --on: clamp(0, calc(var(--p, 1) * 15.5 - var(--i)), 1);
+  padding: 0.4rem 1.15rem;
+  border: 1.5px solid var(--oro);
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--oro) calc(var(--on) * 100%), transparent);
+  color: color-mix(in srgb, var(--panel) calc(var(--on) * 100%), var(--oro));
+  font-size: clamp(1.25rem, 0.9rem + 1.3vw, 2rem);
+  font-stretch: var(--narrow);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.honours__others {
+  max-width: 36rem;
+  margin-top: 2rem;
+  color: color-mix(in srgb, var(--on-panel) 78%, transparent);
+}
+
+.honours__others strong {
+  color: var(--on-panel);
+  font-size: var(--text-l);
+  font-weight: 750;
+}
+
+@media (max-width: 56rem) {
+  .honours__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

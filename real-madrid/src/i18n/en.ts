@@ -1,0 +1,375 @@
+/* Interface strings in English. es.ts must match this shape. */
+
+export const en = {
+  locale: 'en-GB',
+  title: 'Real Madrid, an unofficial redesign concept',
+  skip: 'Skip to content',
+  versus: 'v',
+  and: 'and',
+  photoBy: 'Photo by',
+
+  header: {
+    home: 'Real Madrid, home',
+    nav: 'Main',
+    menu: 'Menu',
+    close: 'Close',
+    matches: 'Matches',
+    tickets: 'Tickets',
+    news: 'News',
+    squad: 'Squad',
+    legends: 'Legends',
+    tour: 'Tour Bernabéu',
+    /* The other language, named in that language. */
+    otherLang: 'Español',
+    night: 'Night',
+    day: 'Day',
+    toNight: 'Switch to night colours',
+    toDay: 'Switch to day colours',
+  },
+
+  hero: {
+    nextMatch: (first: string, second: string) => `Next match: ${first} v ${second}`,
+    atHome: 'At home',
+    away: 'Away',
+    kickoffIn: 'Kick-off in',
+    kickoffInWords: (days: number, hours: number) => `Kick-off in ${days} days and ${hours} hours`,
+    units: { days: 'd', hours: 'h', minutes: 'm', seconds: 's' },
+    buy: 'Buy tickets',
+    travel: 'Travel with the team',
+    all: 'See all matches',
+    photoAlt: 'A full Bernabéu before kick-off, the stands holding up white and purple cards under the roof',
+    caption: 'The Bernabéu before a Champions League semi-final against Bayern',
+  },
+
+  matches: {
+    title: 'Matches',
+    show: 'Show',
+    upcoming: 'Upcoming',
+    results: 'Results',
+    competition: 'Competition',
+    all: 'All competitions',
+    tbc: 'Time to be confirmed',
+    tickets: 'Tickets',
+    awayTravel: 'Away travel',
+    report: 'Report',
+    forMatch: (home: string, away: string) => `for ${home} v ${away}`,
+    onMatch: (home: string, away: string) => `on ${home} v ${away}`,
+    outcome: { win: 'Win', draw: 'Draw', loss: 'Loss' },
+    letter: { win: 'W', draw: 'D', loss: 'L' },
+    empty: (competition: string | null, upcoming: boolean) =>
+      `No ${competition ? `${competition} ` : ''}${upcoming ? 'matches are scheduled yet' : 'results to show yet'}. Choose another competition, or see all of them.`,
+    table: 'LaLiga table',
+    position: 'Position',
+    team: 'Team',
+    played: 'Played',
+    playedShort: 'P',
+    goalDifference: 'Goal difference',
+    goalDifferenceShort: 'GD',
+    points: 'Points',
+    pointsShort: 'Pts',
+    form: 'Last five',
+    formResult: (outcome: string, score: string, opponent: string) => `${outcome} ${score} against ${opponent}`,
+    note: (date: string) =>
+      `Standings on ${date}. In the Champions League, Madrid lead the league phase with six wins from six.`,
+    fullTables: 'Full tables',
+  },
+
+  tickets: {
+    title: 'Pick your seat',
+    lede: (max: number) => `Choose a match, then a block of the Bernabéu, then up to ${max} seats.`,
+    match: 'Match',
+    idle: 'Point at a block to see its price, then select it.',
+    directors: 'Directors’ box, not on sale',
+    soldOut: 'Sold out',
+    priceLeft: (price: string, free: number) => `${price}, ${free} seats left`,
+    legend: 'Prices for this match',
+    block: 'Block',
+    choose: 'Choose on the map or from this list',
+    optionSold: 'sold out',
+    optionLeft: (price: string, free: number) => `${price}, ${free} left`,
+    aSeat: 'a seat',
+    view: (id: string) => `The view from block ${id}`,
+    viewNote: 'A sketch of the angle and height, not a photograph.',
+    best: 'Pick the best for me',
+    bestCount: (count: number) => (count === 1 ? '1 seat' : `${count} seats together`),
+    bestNone: (count: number) =>
+      count === 1
+        ? 'No free seats are left in this block. Try another block.'
+        : `There are no ${count} free seats together in this block. Try fewer, or another block.`,
+    seatsIn: (id: string) => `Seats in block ${id}`,
+    pitchSide: 'Pitch this side',
+    seat: (row: number, seat: number) => `Row ${row}, seat ${seat}`,
+    taken: 'taken',
+    hint: (max: number) => `Select up to ${max} free seats. Row 1 is nearest the pitch.`,
+    total: 'Total',
+    reserve: (count: number) =>
+      count === 0 ? 'Reserve seats' : `Reserve ${count} ${count === 1 ? 'seat' : 'seats'}`,
+    empty: (match: string) =>
+      `No block selected yet. Blocks are coloured by price, and hatched blocks are sold out for ${match}.`,
+    tbc: 'time to be confirmed',
+    reserved: 'Seats reserved',
+    when: 'When',
+    seats: 'Seats',
+    reference: 'Reference',
+    demo: 'This is a demo. No seats were booked and no payment was taken.',
+    again: 'Reserve other seats',
+    tiers: ['Lower tier', 'First amphitheatre', 'Second amphitheatre', 'Third amphitheatre'],
+    stands: {
+      este: 'Lateral Este',
+      se: 'South-east corner',
+      sur: 'Fondo Sur',
+      so: 'South-west corner',
+      oeste: 'Lateral Oeste',
+      no: 'North-west corner',
+      norte: 'Fondo Norte',
+      ne: 'North-east corner',
+    },
+  },
+
+  news: {
+    title: 'Latest',
+    all: 'All news',
+  },
+
+  squad: {
+    title: 'First team',
+    position: 'Position',
+    all: (count: number) => `All ${count}`,
+    plural: {
+      Goalkeeper: 'Goalkeepers',
+      Defender: 'Defenders',
+      Midfielder: 'Midfielders',
+      Forward: 'Forwards',
+    },
+    positions: {
+      Goalkeeper: 'Goalkeeper',
+      Defender: 'Defender',
+      Midfielder: 'Midfielder',
+      Forward: 'Forward',
+    },
+    roles: { Captain: 'Captain', 'Vice-captain': 'Vice-captain' },
+    open: (name: string) => `About ${name}`,
+  },
+
+  player: {
+    close: 'Close',
+    previous: 'Previous',
+    next: 'Next',
+    born: 'Born',
+    bornValue: (date: string, place: string, age: number) => `${date} in ${place}, age ${age}`,
+    height: 'Height',
+    since: 'In the first team since',
+    from: 'Signed from',
+    academy: 'La Fábrica, the club’s academy',
+    league: 'LaLiga for Madrid',
+    leagueValue: (matches: number, goals: number, keeper: boolean) =>
+      keeper ? `${matches} matches` : `${matches} matches, ${goals} ${goals === 1 ? 'goal' : 'goals'}`,
+    caps: (country: string) => `Caps for ${country}`,
+    capsValue: (caps: number, goals: number, keeper: boolean) =>
+      keeper ? `${caps}` : `${caps}, with ${goals} ${goals === 1 ? 'goal' : 'goals'}`,
+    asOf: (date: string) => `League figures as last updated on Wikipedia on ${date}.`,
+    noPhoto: 'There is no freely licensed photo of this player yet.',
+  },
+
+  eleven: {
+    title: 'Pick your eleven',
+    lede: 'Choose a shape, tap a position and fill it from the squad. Your team is kept on this device.',
+    formation: 'Formation',
+    pitch: 'Your team',
+    empty: (position: string) => `${position}, empty`,
+    filled: (position: string, name: string) => `${position}, ${name}`,
+    short: { Goalkeeper: 'GK', Defender: 'DF', Midfielder: 'MF', Forward: 'FW' },
+    idle: 'Choose a position on the pitch to see who can play there.',
+    who: (positions: string) => `${positions} in the squad`,
+    placed: 'on the pitch',
+    progress: (count: number) => `${count} of 11 chosen`,
+    done: 'Your eleven is ready.',
+    clear: 'Start again',
+  },
+
+  women: {
+    title: 'The women’s team',
+    lede: (coach: string, ground: string) =>
+      `Real Madrid Femenino play in Liga F, at home at the ${ground}. ${coach} is the head coach.`,
+    asOf: (date: string) => `Squad as listed on ${date}.`,
+    captain: 'Captain',
+  },
+
+  basketball: {
+    title: 'Basketball',
+    lede: (coach: string, arena: string) =>
+      `Liga Endesa and EuroLeague, at home in the ${arena}. ${coach} is the head coach.`,
+    photoAlt: 'Real Madrid players in white stand together on court during a EuroLeague game in Istanbul',
+    roster: 'Roster for 2026/27',
+    positions: {
+      PG: 'Point guard',
+      G: 'Guard',
+      GF: 'Guard-forward',
+      F: 'Forward',
+      PF: 'Power forward',
+      FC: 'Forward-centre',
+      C: 'Centre',
+    },
+    captain: 'Captain',
+  },
+
+  records: {
+    title: 'The record books',
+    show: 'Show',
+    goals: 'Goals',
+    matches: 'Matches',
+    golden: 'Ballon d’Or',
+    goalsNote: 'Most goals for the club in competitive matches.',
+    matchesNote: 'Most appearances for the club in competitive matches.',
+    goldenNote: (count: number, players: number) =>
+      `${count} Ballons d’Or, won by ${players} players while they were at the club.`,
+    goalsValue: (value: number) => `${value} goals`,
+    matchesValue: (value: number) => `${value} matches`,
+  },
+
+  clasico: {
+    title: 'El Clásico',
+    lede: (played: number, date: string) =>
+      `${played} competitive matches against Barcelona since 1902. Figures to ${date}.`,
+    wins: 'Real Madrid wins',
+    draws: 'Draws',
+    losses: 'Barcelona wins',
+    goals: (scored: number, conceded: number) => `Goals: ${scored} for Madrid, ${conceded} for Barcelona.`,
+    byCompetition: 'By competition',
+    competition: 'Competition',
+    played: 'Played',
+  },
+
+  matchday: {
+    title: 'Getting to the Bernabéu',
+    metro: 'Metro',
+    metroText: (line: number, station: string) =>
+      `Line ${line} to ${station}. The station carries the stadium’s name and comes up beside it.`,
+    bus: 'Bus',
+    busText: 'EMT routes that stop by the stadium:',
+    train: 'Train',
+    trainText: 'Cercanías to Nuevos Ministerios, then about fifteen minutes on foot up the Castellana.',
+    address: 'Address',
+    check: 'Check Metro de Madrid and EMT before you travel. Services change on matchdays.',
+    figures: 'The stadium in figures',
+    capacity: 'Capacity',
+    opened: 'Opened',
+    pitch: 'Pitch',
+    roof: 'Roof',
+    roofValue: 'Retractable',
+    record: 'Record crowd',
+    recordValue: (crowd: string, opponent: string, date: string) => `${crowd} against ${opponent}, ${date}`,
+  },
+
+  coaches: {
+    title: 'On the bench',
+    role: 'Head coach',
+    photoAlt: 'José Mourinho, seated, in a pale zip-neck jumper',
+    before: 'Four who sat there before him',
+  },
+
+  teams: {
+    title: 'Teams',
+  },
+
+  history: {
+    title: 'Since 1902',
+    lede: 'Eleven moments that made the club, from a meeting in Madrid to a stadium with a roof that closes.',
+  },
+
+  legends: {
+    title: 'Legends',
+    lede: 'Ten players who made the shirt what it is, from the first European Cup to the fifteenth.',
+    span: '1953 to 2025',
+  },
+
+  honours: {
+    title: 'Fifteen European Cups',
+    lede: (year: number) =>
+      `No club has won the competition more often. The first five came in a row, and the fifteenth at Wembley in ${year}.`,
+    years: 'Seasons Real Madrid won the European Cup',
+    also: 'Also in the trophy room:',
+    and: 'and',
+  },
+
+  stadium: {
+    photoAlt: 'The Bernabéu bowl seen from the top tier, with the roof closed above the pitch',
+    title: 'See the Bernabéu from the inside',
+    body: 'The tour runs through the trophy room, up to the view from the top tier and down to the edge of the pitch. Allow about ninety minutes. On matchdays the route is shorter and closes five hours before kick-off.',
+    book: 'Book a tour',
+    hours: 'Opening hours and prices',
+  },
+
+  bands: {
+    title: 'Tickets, membership and store',
+    tickets: {
+      title: 'Tickets',
+      text: 'Getafe, Levante and LASK are on sale. Members book first.',
+      action: 'Pick your seat',
+    },
+    members: {
+      title: 'Madridistas',
+      text: 'Join for priority booking, member prices and a card with your name on it.',
+      action: 'Become a member',
+    },
+    store: {
+      title: 'Store',
+      text: 'Home, away and third shirts for 2026/27, with names and numbers printed to order.',
+      action: 'Shop the kits',
+    },
+  },
+
+  footer: {
+    top: 'Real Madrid, back to top',
+    nav: 'Footer',
+    club: 'Club',
+    legends: 'Legends',
+    history: 'History',
+    trophies: 'Trophy room',
+    foundation: 'Foundation',
+    football: 'Football',
+    firstTeam: 'First team',
+    staff: 'Coaching staff',
+    women: 'Women',
+    academy: 'Academy',
+    matches: 'Matches and tables',
+    basketball: 'Basketball',
+    roster: 'Roster',
+    schedule: 'Schedule',
+    tickets: 'Tickets',
+    fans: 'Fans',
+    supporters: 'Supporters clubs',
+    help: 'Help and contact',
+    records: 'Record books',
+    travel: 'Getting to the stadium',
+    eleven: 'Pick your eleven',
+    disclaimer:
+      'This is an unofficial redesign concept made for practice. It is not affiliated with or endorsed by Real Madrid C.F., whose crest and name are its trademarks. Fixtures, results and standings were correct on 25 December 2026. News copy, ticket prices and seat availability are illustrative, and no booking is ever made.',
+    photos: 'Photos from Wikimedia Commons:',
+    by: 'by',
+    cropped: 'Cropped to fit.',
+    portraits: (count: number) => `Portrait credits (${count})`,
+  },
+
+  countries: {
+    Belgium: 'Belgium',
+    Ukraine: 'Ukraine',
+    Spain: 'Spain',
+    Brazil: 'Brazil',
+    England: 'England',
+    France: 'France',
+    Germany: 'Germany',
+    Netherlands: 'Netherlands',
+    Uruguay: 'Uruguay',
+    Türkiye: 'Türkiye',
+    Portugal: 'Portugal',
+    Morocco: 'Morocco',
+    "Côte d'Ivoire": "Côte d'Ivoire",
+    Denmark: 'Denmark',
+    Sweden: 'Sweden',
+    Colombia: 'Colombia',
+    Italy: 'Italy',
+  },
+}
+
+export type Dict = typeof en

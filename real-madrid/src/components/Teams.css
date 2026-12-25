@@ -1,0 +1,66 @@
+.teams__list {
+  border-top: 2px solid var(--tinta);
+}
+
+.team {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  align-items: end;
+  column-gap: clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(0.9rem, 1.8vw, 1.5rem);
+  border-bottom: var(--rule);
+}
+
+/* Names sit condensed and open out to full width as their row passes the
+   middle of the screen. --p comes from useScrollVar. */
+.team__name {
+  font-size: clamp(2.5rem, 1.2rem + 5.6vw, 6.25rem);
+  font-stretch: calc(62% + var(--p, 0) * 63%);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.team:hover .team__name,
+.team:focus-visible .team__name {
+  color: var(--morado);
+}
+
+.team__side {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.team__detail {
+  color: var(--plomo);
+  font-size: var(--text-s);
+  line-height: 1.4;
+}
+
+.team__action {
+  font-size: var(--text-s);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--morado);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 56rem) {
+  .team {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.6rem;
+  }
+
+  .team__side {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-bottom: 0;
+  }
+}

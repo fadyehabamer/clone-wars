@@ -1,0 +1,126 @@
+.matchday {
+  background: var(--niebla);
+}
+
+.matchday__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.routes {
+  margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+  border-top: 2px solid var(--tinta);
+}
+
+.route {
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: var(--rule);
+}
+
+.route dt {
+  font-size: var(--text-l);
+  font-stretch: var(--wide);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.route dd {
+  max-width: 34rem;
+  margin: 0;
+}
+
+/* Bus routes, one stadium each. */
+.route__lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.route__line {
+  min-width: 3rem;
+  padding: 0.2rem 0.85rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: var(--pill);
+  font-size: var(--text-l);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.matchday__check {
+  max-width: 34rem;
+  margin-top: 1.1rem;
+  color: var(--plomo);
+  font-size: var(--text-s);
+}
+
+.ground {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 2rem;
+  background: var(--blanco);
+}
+
+.ground__title {
+  font-size: var(--text-xl);
+  font-stretch: var(--wide);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ground__facts {
+  display: grid;
+  margin: 1.25rem 0 0;
+}
+
+.ground__facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.65rem;
+  border-top: var(--rule);
+}
+
+.ground__facts dt {
+  color: var(--plomo);
+  font-size: var(--text-s);
+}
+
+.ground__facts dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+/* Capacity leads, set large. */
+.ground__facts > .ground__lead {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 2px solid var(--tinta);
+}
+
+.ground__lead dd {
+  font-size: clamp(3rem, 1.8rem + 4.5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+@media (max-width: 56rem) {
+  .matchday__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  .route {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+}

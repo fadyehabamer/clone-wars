@@ -1,0 +1,40 @@
+.bands {
+  position: relative;
+  aspect-ratio: var(--bands-ratio, 16 / 5);
+}
+
+.bands__strip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--bands-focus, 50% 50%);
+  clip-path: inset(var(--t) var(--r) var(--b) var(--l) round 999px);
+}
+
+/* Each band starts with no length at its own end, then runs out to full length. */
+.bands__strip[data-from='left'] {
+  --l0: var(--l);
+  --r0: calc(100% - var(--l));
+}
+
+.bands__strip[data-from='right'] {
+  --l0: calc(100% - var(--r));
+  --r0: var(--r);
+}
+
+.bands--armed .bands__strip {
+  clip-path: inset(var(--t) var(--r0) var(--b) var(--l0) round 999px);
+}
+
+.bands--open .bands__strip {
+  animation: band-open 1200ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 120ms + 200ms);
+}
+
+@keyframes band-open {
+  from {
+    clip-path: inset(var(--t) var(--r0) var(--b) var(--l0) round 999px);
+  }
+}

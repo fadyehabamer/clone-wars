@@ -1,0 +1,60 @@
+/* The largest stadium shape on the page holds the stadium itself. */
+.stadium__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 8;
+  object-fit: cover;
+  object-position: 50% 58%;
+  border-radius: var(--pill);
+  /* Opens from a short stadium to the full width as it scrolls in. */
+  clip-path: inset(0 calc((1 - var(--p, 1)) * 24%) round 999px);
+}
+
+.stadium__credit {
+  margin-top: 0.9rem;
+  color: var(--plomo);
+  font-size: var(--text-xs);
+  text-align: right;
+}
+
+.stadium__credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.stadium__credit a:hover {
+  color: var(--tinta);
+}
+
+.stadium__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 6vw, 6rem);
+  align-items: start;
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.stadium__body {
+  max-width: 34rem;
+  font-size: 1.0625rem;
+}
+
+.stadium__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 56rem) {
+  .stadium__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .stadium__photo {
+    aspect-ratio: 16 / 9;
+  }
+}

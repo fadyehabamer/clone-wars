@@ -1,0 +1,113 @@
+.history__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+/* The heading waits beside the list while the years scroll past. */
+.history__head {
+  position: sticky;
+  top: 7rem;
+}
+
+.history__lede {
+  max-width: 26rem;
+  margin-top: 1.25rem;
+  color: var(--plomo);
+  font-size: 1.0625rem;
+}
+
+/* A rail runs down the list and fills as you scroll through it: --p goes 0 to 1
+   over the whole list, and --on is each moment's own 0 to 1. */
+.moments {
+  --pad: clamp(2.5rem, 5vw, 4rem);
+  position: relative;
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+  padding-left: var(--pad);
+}
+
+.moments::before,
+.moments::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.75rem;
+  width: 3px;
+  border-radius: var(--pill);
+  background: var(--acero);
+}
+
+.moments::after {
+  background: var(--morado);
+  transform: scaleY(var(--p, 1));
+  transform-origin: top;
+}
+
+.moment {
+  --on: clamp(0, calc((var(--p, 1) * var(--n) - var(--i) - 0.3) * 3), 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Each moment's marker on the rail is a small stadium. */
+.moment::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0.85rem;
+  left: calc(0.75rem + 1.5px - var(--pad));
+  width: 1.75rem;
+  height: 0.75rem;
+  border: 2px solid color-mix(in srgb, var(--morado) calc(var(--on) * 100%), var(--acero));
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--morado) calc(var(--on) * 100%), var(--blanco));
+  transform: translateX(-50%);
+}
+
+.moment__year {
+  color: color-mix(in srgb, var(--tinta) calc(var(--on) * 100%), var(--acero));
+  font-size: clamp(2.75rem, 1.6rem + 4vw, 5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.moment__body {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.35rem;
+}
+
+.moment__title {
+  font-size: var(--text-l);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.moment__text {
+  max-width: 32rem;
+  color: var(--plomo);
+}
+
+@media (max-width: 56rem) {
+  .history__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .history__head {
+    position: static;
+  }
+}
+
+@media (max-width: 36rem) {
+  .moment {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

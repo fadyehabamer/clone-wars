@@ -1,0 +1,134 @@
+.records__note {
+  max-width: 36rem;
+  margin-bottom: 1.25rem;
+  color: var(--plomo);
+}
+
+/* Each record is a stadium whose length is the number. */
+
+.bars {
+  border-top: 2px solid var(--tinta);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(9rem, 15rem) minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0 1rem;
+  padding-block: 0.7rem;
+  border-bottom: var(--rule);
+}
+
+.bar__rank {
+  color: var(--plomo);
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+.bar__who {
+  display: grid;
+  line-height: 1.25;
+}
+
+.bar__name {
+  font-weight: 750;
+}
+
+.bar__years {
+  color: var(--plomo);
+  font-size: var(--text-s);
+}
+
+.bar__track {
+  display: block;
+  height: 1.5rem;
+}
+
+/* Shut until the list scrolls into view, then each bar runs out to its length. */
+.bar__fill {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: var(--pill);
+  background: var(--tinta);
+  clip-path: inset(0 100% 0 0 round 999px);
+}
+
+.bar:first-child .bar__fill {
+  background: var(--morado);
+}
+
+.is-in .bar__fill {
+  clip-path: inset(0 0 0 0 round 999px);
+  animation: bar-run 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+@keyframes bar-run {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+}
+
+.bar__value {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+}
+
+/* Ballon d'Or winners: gold, as on the honours band. */
+
+.golden {
+  border-top: 2px solid var(--tinta);
+}
+
+.golden__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.8rem;
+  border-bottom: var(--rule);
+}
+
+.golden__name {
+  font-size: var(--text-l);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.golden__years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.golden__year {
+  padding: 0.25rem 0.95rem;
+  border-radius: var(--pill);
+  background: var(--oro);
+  color: var(--panel);
+  font-size: var(--text-l);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 40rem) {
+  .bar {
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    row-gap: 0.45rem;
+  }
+
+  .bar__value {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .bar__track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 1rem;
+  }
+}

@@ -1,0 +1,167 @@
+/* A player's details, opened from the squad grid. */
+
+html:has(.sheet[open]) {
+  overflow: hidden;
+}
+
+.sheet {
+  width: min(56rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--acero);
+  border-radius: 2.5rem;
+  background: var(--blanco);
+  color: var(--tinta);
+}
+
+.sheet::backdrop {
+  background: rgb(6 15 51 / 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.sheet[open] {
+  animation: sheet-in 320ms var(--ease-out);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.98);
+  }
+}
+
+.sheet__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+/* The same upright stadium as the cards, this time in colour. */
+.sheet__frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--pill);
+  background: var(--niebla);
+}
+
+.sheet__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sheet__blank {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--acero);
+  font-size: clamp(6rem, 18vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sheet__body {
+  display: grid;
+  gap: 0.5rem;
+  padding-right: clamp(0rem, 1.5vw, 1.25rem);
+}
+
+.sheet__number {
+  color: var(--morado);
+  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+}
+
+.sheet__name {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-stretch: var(--wide);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.sheet__role {
+  color: var(--plomo);
+}
+
+.sheet__role strong {
+  margin-left: 0.6rem;
+  color: var(--morado);
+  font-weight: 700;
+}
+
+.sheet__missing {
+  color: var(--plomo);
+  font-size: var(--text-s);
+}
+
+.sheet__facts {
+  display: grid;
+  margin: 0.75rem 0 0;
+  border-top: 2px solid var(--tinta);
+}
+
+.sheet__facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1rem;
+  padding-block: 0.55rem;
+  border-bottom: var(--rule);
+}
+
+.sheet__facts dt {
+  color: var(--plomo);
+  font-size: var(--text-s);
+}
+
+.sheet__facts dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.sheet__facts dd.figures {
+  font-size: var(--text-l);
+  line-height: 1.2;
+}
+
+.sheet__note {
+  color: var(--plomo);
+  font-size: var(--text-xs);
+}
+
+.sheet__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.sheet__close {
+  margin-left: auto;
+}
+
+@media (max-width: 44rem) {
+  .sheet {
+    border-radius: 2rem;
+  }
+
+  .sheet__inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem;
+  }
+
+  .sheet__frame {
+    width: min(11rem, 55%);
+  }
+
+  .sheet__body {
+    padding-right: 0;
+  }
+}

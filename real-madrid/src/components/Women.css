@@ -1,0 +1,40 @@
+.women__lede {
+  max-width: 34rem;
+  margin-top: 0.9rem;
+  color: var(--plomo);
+}
+
+.women__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.women__faces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+.women__note {
+  margin-top: 1.75rem;
+  color: var(--plomo);
+  font-size: var(--text-s);
+}
+
+@media (max-width: 60rem) {
+  .women__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .women__faces {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .women__faces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,129 @@
+.squad .chips {
+  margin-bottom: 0;
+}
+
+.squad__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+/* Players walk out a few at a time when the grid scrolls into view. */
+.player {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 500ms ease,
+    transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i) * 55ms);
+}
+
+.is-in .player {
+  opacity: 1;
+  transform: none;
+}
+
+/* The whole card opens the player's details. */
+.player__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.player__open:focus-visible {
+  outline-offset: 6px;
+  border-radius: 1.5rem;
+}
+
+/* An upright stadium for every portrait. */
+.player__frame {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--pill);
+  background: var(--niebla);
+}
+
+/* Photos come from many kits and years, so they are shown in black and white
+   until you point at one. */
+.player__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+  transition:
+    filter 300ms ease,
+    transform 600ms var(--ease-out);
+}
+
+.player:hover .player__photo,
+.player__open:focus-visible .player__photo {
+  filter: none;
+  transform: scale(1.04);
+}
+
+.player__blank {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--acero);
+  font-size: 5.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.player__line {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.player__number {
+  color: var(--morado);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.player__text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.player__open:hover .player__name {
+  text-decoration: underline;
+  text-decoration-color: var(--morado);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.player__name {
+  font-size: 1.0625rem;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.player__detail {
+  color: var(--plomo);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+.player__role {
+  display: block;
+  color: var(--morado);
+  font-weight: 700;
+}
+
+@media (max-width: 30rem) {
+  .squad__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

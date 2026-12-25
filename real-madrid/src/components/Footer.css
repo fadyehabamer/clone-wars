@@ -1,0 +1,118 @@
+.footer {
+  padding-block: clamp(3.5rem, 7vw, 6rem) 2.5rem;
+  background: var(--niebla);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3rem);
+  font-stretch: var(--wide);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.footer__mark {
+  width: auto;
+  height: 1.5em;
+}
+
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.footer__heading {
+  font-size: var(--text-m);
+  font-weight: 750;
+}
+
+.footer__links {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  font-size: var(--text-s);
+}
+
+.footer__links a {
+  color: var(--plomo);
+}
+
+.footer__links a:hover {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.footer__base {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  padding-top: 1.5rem;
+  border-top: var(--rule);
+  color: var(--plomo);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.footer__base a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer__base a:hover {
+  color: var(--tinta);
+}
+
+.footer__credits {
+  margin-top: 1.25rem;
+  color: var(--plomo);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.footer__credits summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.footer__credits ul {
+  columns: 3 18rem;
+  column-gap: 2rem;
+  margin-top: 0.75rem;
+}
+
+.footer__credits li {
+  break-inside: avoid;
+}
+
+.footer__credits a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 56rem) {
+  .footer__top,
+  .footer__base {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .footer__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

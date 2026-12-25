@@ -1,0 +1,117 @@
+.club__bands {
+  display: grid;
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+}
+
+/* Three bands of different lengths, staggered like the facade. */
+.club__slot:nth-child(1) {
+  margin-right: 13%;
+}
+
+.club__slot:nth-child(2) {
+  margin-left: 8%;
+}
+
+.club__slot:nth-child(3) {
+  margin-right: 4%;
+  margin-left: 2%;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem clamp(1rem, 3vw, 3rem);
+  padding: clamp(1.5rem, 2.6vw, 2.25rem) clamp(2.25rem, 5vw, 5rem);
+  border-radius: var(--pill);
+}
+
+.band:focus-visible {
+  border-radius: var(--pill);
+}
+
+.band--tinta {
+  background: var(--panel);
+  color: var(--on-panel);
+}
+
+.band--morado {
+  background: var(--morado);
+  color: var(--blanco);
+}
+
+.band--niebla {
+  background: var(--niebla);
+  color: var(--tinta);
+}
+
+.band__copy {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.band__title {
+  font-size: clamp(1.75rem, 1rem + 3vw, 3.75rem);
+  font-stretch: var(--wide);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.band__text {
+  max-width: 34rem;
+  line-height: 1.45;
+  opacity: 0.86;
+}
+
+.band__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.6rem;
+  border: 2px solid currentColor;
+  border-radius: var(--pill);
+  font-size: var(--text-s);
+  font-weight: 650;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.band--tinta:hover .band__action {
+  background: var(--on-panel);
+  border-color: var(--on-panel);
+  color: var(--panel);
+}
+
+.band--morado:hover .band__action {
+  background: var(--blanco);
+  border-color: var(--blanco);
+  color: var(--morado);
+}
+
+.band--niebla:hover .band__action {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--blanco);
+}
+
+@media (max-width: 48rem) {
+  .club__slot:nth-child(n) {
+    margin-inline: 0;
+  }
+
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 1.25rem;
+    padding: 2rem clamp(1.5rem, 6vw, 2.5rem);
+    border-radius: 2.5rem;
+  }
+
+  .band:focus-visible {
+    border-radius: 2.5rem;
+  }
+}
