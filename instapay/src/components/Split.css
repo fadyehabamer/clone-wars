@@ -1,0 +1,150 @@
+.split__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.split__form {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.split__form .field {
+  width: min(100%, 20rem);
+}
+
+.split__error {
+  font-weight: 650;
+}
+
+.split__error:empty {
+  display: none;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stepper__label {
+  margin-inline-end: 0.5rem;
+  font-weight: 650;
+}
+
+.stepper button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--purple);
+  background: none;
+  color: var(--purple);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+}
+
+.stepper output {
+  min-width: 1.5ch;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+}
+
+.split__table ul {
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* A row slides toward you and fills once that person has paid. */
+.split__table li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0.6rem 1.25rem;
+  overflow: hidden;
+  background: var(--mist);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+.split__table li[data-state='you'] {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.split__table li[data-state='paid'] {
+  background: var(--salmon);
+}
+
+.split__table .chevrons {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  height: 100%;
+  opacity: 0;
+}
+
+.split__table li[data-state='paid'] .chevrons {
+  animation: split-pass 600ms ease-out;
+}
+
+.split__name {
+  font-size: var(--text-l);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.split__state {
+  grid-row: 2;
+  font-size: var(--text-s);
+}
+
+.split__share {
+  grid-area: 1 / 2 / 3 / 3;
+  font-size: var(--text-xl);
+  font-weight: 900;
+}
+
+.split__done {
+  min-height: 2em;
+  margin-block-start: 1rem;
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+/* Payments come back to you, so this one travels against the reading direction. */
+@keyframes split-pass {
+  from {
+    opacity: 1;
+    transform: translateX(calc(var(--dir) * 14rem)) scaleX(calc(var(--dir) * -1));
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * -14rem)) scaleX(calc(var(--dir) * -1));
+  }
+}
+
+@media (min-width: 900px) {
+  .split__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5rem;
+  }
+
+  .split__table {
+    min-height: 40rem;
+  }
+}

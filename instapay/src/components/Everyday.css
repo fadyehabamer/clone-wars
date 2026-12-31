@@ -1,0 +1,65 @@
+.everyday {
+  background: var(--mist);
+}
+
+.everyday__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  margin-block: 3rem 2.5rem;
+}
+
+.scene--wide,
+.scene:nth-child(6) {
+  grid-column: span 2;
+}
+
+.scene__photo {
+  --cut: calc((1 - var(--p, 1)) * 22%);
+  height: clamp(12rem, 26vw, 23rem);
+  margin-block-end: 0.75rem;
+  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+:root[dir='rtl'] .scene__photo {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, var(--cut) 100%);
+}
+
+.scene__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene__label {
+  font-size: var(--text-l);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.scene__amount {
+  color: var(--purple);
+  font-size: var(--text-xl);
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.scene__fee {
+  font-size: var(--text-s);
+}
+
+@media (min-width: 760px) {
+  .everyday__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2.75rem 1.25rem;
+  }
+
+  .scene,
+  .scene:nth-child(6) {
+    grid-column: span 2;
+  }
+
+  .scene--wide {
+    grid-column: span 4;
+  }
+}

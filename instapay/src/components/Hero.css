@@ -1,0 +1,380 @@
+/*
+  The wordmark's lockup at the size of a wall: one word, the double chevron, the
+  other word. Before a transfer the field is all purple. Sending opens the orange
+  chevron until it floods the receiver's side, and the amount rides across with it.
+
+  From 961px the sides sit next to each other and the chevrons point across.
+  Below that they stack, and the chevrons point down.
+*/
+.hero {
+  --crossing: 1100ms;
+  --travel: cubic-bezier(0.65, 0, 0.2, 1);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 1.5rem var(--gutter) 2.5rem;
+  overflow: hidden;
+  background: var(--purple);
+  color: var(--white);
+  --focus: var(--white);
+}
+
+/* The two chevrons */
+
+.hero__field {
+  position: relative;
+  z-index: -1;
+  grid-area: 4 / 1 / 6 / 2;
+  margin-inline: calc(var(--gutter) * -1);
+  margin-block-end: -2.5rem;
+}
+
+.hero__field i {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__salmon {
+  background: var(--salmon);
+  clip-path: polygon(0 0, 50% 3.5rem, 100% 0, 100% 1.75rem, 50% 5.25rem, 0 1.75rem);
+}
+
+/* Both states have the same six points, so the front edge keeps its shape as it moves. */
+.hero__orange {
+  background: var(--orange);
+  clip-path: polygon(0 2.5rem, 50% 6rem, 100% 2.5rem, 100% 4.25rem, 50% 7.75rem, 0 4.25rem);
+  transition: clip-path 450ms var(--ease);
+}
+
+.hero:not([data-stage='ready']) .hero__orange {
+  clip-path: polygon(
+    0 2.5rem,
+    50% 6rem,
+    100% 2.5rem,
+    100% 100%,
+    50% calc(100% + 3.5rem),
+    0 100%
+  );
+  transition: clip-path var(--crossing) var(--travel);
+}
+
+/* The two words. The heading stays one heading while they sit on the two sides. */
+
+.hero__title {
+  display: contents;
+}
+
+.hero__word {
+  font-size: clamp(4.5rem, 24vw, 10rem);
+  font-weight: 1000;
+  font-style: oblique var(--lean);
+  line-height: 1.25;
+}
+
+:root[lang='en'] .hero__word {
+  font-size: clamp(3.75rem, 20vw, 8.5rem);
+}
+
+.hero__word--sent {
+  grid-area: 2 / 1;
+}
+
+.hero__word--arrived {
+  grid-area: 4 / 1;
+  padding-block-start: 7.5rem;
+  color: var(--salmon);
+  transition: color 300ms ease;
+}
+
+/* Turns as the flood reaches it. */
+.hero:not([data-stage='ready']) .hero__word--arrived {
+  color: var(--ink);
+  transition: color 250ms ease calc(var(--crossing) * 0.4);
+}
+
+.hero[data-stage='arrived'] .hero__word--arrived {
+  animation: hero-land 450ms var(--ease);
+}
+
+.hero__lede {
+  grid-area: 1 / 1;
+  max-width: 24rem;
+  font-size: var(--text-l);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* The sender's side: one line of reasons and one bar */
+
+.hero__from {
+  grid-area: 3 / 1;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 30rem;
+  padding-block: 0.5rem 2rem;
+}
+
+.hero__reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+}
+
+.hero__reasons label {
+  position: relative;
+  cursor: pointer;
+}
+
+.hero__reasons input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.hero__reasons span {
+  display: block;
+  border-block-end: 4px solid transparent;
+  font-size: var(--text-l);
+  font-weight: 650;
+}
+
+.hero__reasons label:hover span {
+  border-color: var(--lilac);
+}
+
+.hero__reasons input:checked + span {
+  border-color: var(--orange);
+  font-weight: 900;
+}
+
+.hero__reasons input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.hero__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem;
+  padding-inline-start: 1.1rem;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.hero__bar:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.hero__bar input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--purple);
+  font-size: clamp(1.8rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.4;
+  outline: 0;
+}
+
+.hero__unit {
+  font-weight: 650;
+}
+
+.hero__bar .btn {
+  flex: none;
+  min-width: 7.5rem;
+  padding-block: 0.8rem;
+  --focus: var(--ink);
+}
+
+.hero__below {
+  min-height: 1.65em;
+  font-size: var(--text-s);
+}
+
+.hero__error {
+  font-size: var(--text-m);
+  font-weight: 700;
+}
+
+/* The receiver's side */
+
+.hero__to {
+  grid-area: 5 / 1;
+  min-height: 10.5rem;
+}
+
+.hero__waiting {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+.receipt {
+  color: var(--ink);
+}
+
+.receipt__to {
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+.receipt__amount {
+  width: max-content;
+  font-size: clamp(2.5rem, 1.25rem + 2.9vw, 5rem);
+  font-weight: 1000;
+  line-height: 1.25;
+}
+
+.receipt__detail {
+  max-width: 24rem;
+  font-weight: 600;
+}
+
+.hero[data-stage='moving'] .receipt__amount {
+  animation: hero-drop var(--crossing) var(--travel);
+}
+
+/* Held back until the money is there. */
+.hero[data-stage='moving'] :is(.receipt__to, .receipt__detail) {
+  visibility: hidden;
+}
+
+/* Small phones: the amount gets the whole line, and the button sits under it. */
+@media (max-width: 420px) {
+  .hero__bar {
+    flex-wrap: wrap;
+    padding-inline-start: 0.4rem;
+  }
+
+  .hero__bar input {
+    padding-inline-start: 0.7rem;
+    font-size: 2.25rem;
+  }
+
+  .hero__unit {
+    padding-inline-end: 0.7rem;
+  }
+
+  .hero__bar .btn {
+    flex: 1 0 100%;
+  }
+}
+
+@keyframes hero-land {
+  from {
+    transform: translateX(calc(var(--dir) * -1.5rem));
+  }
+}
+
+@keyframes hero-drop {
+  0% {
+    color: var(--white);
+    transform: translateY(-22rem);
+  }
+  45% {
+    color: var(--white);
+  }
+  60% {
+    color: var(--ink);
+  }
+}
+
+@keyframes hero-cross {
+  0% {
+    color: var(--white);
+    font-style: oblique 0deg;
+    transform: translateX(calc(var(--dir) * (var(--gutter) - 56vw)));
+  }
+  45% {
+    color: var(--white);
+    font-style: oblique calc(var(--dir) * 11deg);
+  }
+  60% {
+    color: var(--ink);
+  }
+  100% {
+    font-style: oblique 0deg;
+  }
+}
+
+@media (min-width: 961px) {
+  /* The words meet the seam at the height of its point; the lede and the bar take the corners. */
+  .hero {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 10fr) minmax(0, 44fr);
+    grid-template-rows: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+    min-height: clamp(38rem, calc(100svh - 6.5rem), 58rem);
+    padding: 3rem 0;
+  }
+
+  .hero__field {
+    position: absolute;
+    inset: 0;
+    grid-area: auto;
+    margin: 0;
+    transform: scaleX(var(--dir));
+  }
+
+  .hero__salmon {
+    clip-path: polygon(42% 0, 45% 0, 52% 50%, 44.4% 100%, 41.4% 100%, 49% 50%);
+  }
+
+  .hero__orange {
+    clip-path: polygon(47% 0, 50% 0, 57% 50%, 49.4% 100%, 46.4% 100%, 54% 50%);
+  }
+
+  .hero:not([data-stage='ready']) .hero__orange {
+    clip-path: polygon(47% 0, 101% 0, 108% 50%, 101% 100%, 46.4% 100%, 54% 50%);
+  }
+
+  .hero__word {
+    font-size: min(11vw, 15rem);
+  }
+
+  :root[lang='en'] .hero__word {
+    font-size: min(9.4vw, 13rem);
+  }
+
+  .hero__word--sent {
+    grid-area: 2 / 1;
+    justify-self: end;
+  }
+
+  .hero__word--arrived {
+    grid-area: 2 / 3;
+    margin-inline-start: 2vw;
+    padding-block-start: 0;
+  }
+
+  .hero__lede,
+  .hero__from {
+    max-width: min(28rem, calc(40vw - var(--gutter)));
+    margin-inline-start: var(--gutter);
+  }
+
+  .hero__from {
+    grid-area: 3 / 1;
+    align-self: end;
+    width: 100%;
+    padding-block: 0;
+  }
+
+  .hero__to {
+    grid-area: 3 / 3;
+    align-self: end;
+    min-height: 11.5rem;
+    padding-inline-end: var(--gutter);
+  }
+
+  .hero[data-stage='moving'] .receipt__amount {
+    animation-name: hero-cross;
+  }
+}

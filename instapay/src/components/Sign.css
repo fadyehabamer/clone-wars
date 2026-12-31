@@ -1,0 +1,95 @@
+.sign {
+  background: var(--mist);
+}
+
+.sign__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.sign__form {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.sign__form .field {
+  max-width: 26rem;
+}
+
+.sign__boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-inline: 0.35rem;
+}
+
+.sign__boards legend {
+  margin-block-end: 0.5rem;
+  margin-inline-start: -0.35rem;
+  font-weight: 650;
+}
+
+.sign__stage {
+  display: grid;
+  align-content: center;
+  gap: 1.75rem;
+  container-type: inline-size;
+}
+
+.board {
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  min-height: 60cqi;
+  padding: 7cqi 6cqi;
+  font-family: var(--hand);
+  font-weight: 700;
+  text-align: center;
+}
+
+.board__top {
+  font-size: 10cqi;
+  line-height: 1.5;
+}
+
+:root[lang='ar'] .board__top {
+  font-size: 15cqi;
+}
+
+.board__address {
+  font-size: 7.4cqi;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Corrugated card and a marker pen. */
+.board[data-board='card'] {
+  background:
+    repeating-linear-gradient(90deg, rgb(90 55 15 / 0.1) 0 2px, transparent 2px 9px),
+    #cda06a;
+  color: #22130a;
+  transform: rotate(-2deg);
+}
+
+/* Blue-washed plaster and white paint. */
+.board[data-board='wall'] {
+  background:
+    radial-gradient(circle at 18% 88%, rgb(255 255 255 / 0.28) 0 6%, transparent 22%),
+    radial-gradient(circle at 86% 14%, rgb(10 40 80 / 0.35) 0 4%, transparent 26%),
+    #2a6fa8;
+  color: #ffffff;
+}
+
+/* A rolled-down shutter, painted over. */
+.board[data-board='shutter'] {
+  background: repeating-linear-gradient(180deg, #1e5a48 0 3px, #2f7a63 3px 14px, #276b56 14px 20px);
+  color: #ffffff;
+}
+
+@media (min-width: 900px) {
+  .sign__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4rem;
+  }
+}

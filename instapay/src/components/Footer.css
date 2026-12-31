@@ -1,0 +1,32 @@
+.footer {
+  padding-block: 3.5rem;
+  background: var(--ink);
+  color: var(--white);
+  font-size: var(--text-s);
+  --focus: var(--white);
+}
+
+.footer .wrap {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.footer .wrap > p {
+  max-width: 60rem;
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-size: var(--text-m);
+  font-weight: 650;
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#500d76" />
+    <meta
+      name="description"
+      content="An unofficial redesign concept for the InstaPay Egypt front page, in Arabic and English. Not affiliated with InstaPay or EBC. No money moves here."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="InstaPay, an unofficial redesign concept" />
+    <meta
+      property="og:description"
+      content="A practice redesign of the InstaPay Egypt front page. Not affiliated with InstaPay or EBC. No money moves here."
+    />
+    <title>إنستاباي، تصميم تجريبي غير رسمي</title>
+    <script>
+      // Set the language and direction before first paint. ?lang= wins, then the saved choice, then Arabic.
+      ;(function () {
+        var lang = new URLSearchParams(location.search).get('lang')
+        try {
+          if (lang !== 'ar' && lang !== 'en') lang = localStorage.getItem('ip-lang')
+        } catch (error) {}
+        if (lang === 'en') {
+          document.documentElement.lang = 'en'
+          document.documentElement.dir = 'ltr'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

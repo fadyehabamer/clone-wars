@@ -1,0 +1,60 @@
+.growth {
+  background: var(--mist);
+}
+
+.growth__marks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.6vw, 1.5rem) clamp(0.25rem, 1vw, 1rem);
+  max-width: 62rem;
+  margin-block: 3rem 1.5rem;
+}
+
+.growth__marks svg {
+  width: 100%;
+  fill: var(--purple);
+  opacity: 0.15;
+  transform: scaleX(var(--dir));
+  transition: opacity 240ms ease calc(var(--i) * 45ms);
+}
+
+.growth__marks svg[data-new='true'] {
+  fill: var(--orange);
+}
+
+.growth__marks[data-seen='true'] svg {
+  opacity: 1;
+}
+
+.growth__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font-weight: 700;
+}
+
+.growth__key li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.growth__key li::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  background: var(--purple);
+  transform: skewX(calc(var(--dir) * -16deg));
+}
+
+.growth__key li:last-child::before {
+  background: var(--orange);
+}
+
+.growth__volume {
+  max-width: 44rem;
+  margin-block: 2rem 0.75rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.5;
+}

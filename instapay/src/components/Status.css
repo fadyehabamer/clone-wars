@@ -1,0 +1,81 @@
+.status {
+  background: var(--ink);
+  color: var(--white);
+  --focus: var(--white);
+  --chip: var(--orange);
+  --chip-text: var(--ink);
+}
+
+.status__pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 2.5rem;
+  padding-inline: 0.35rem;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block-start: 7rem;
+  text-align: center;
+}
+
+.track__line {
+  position: absolute;
+  inset-block-start: 5.25rem;
+  inset-inline: 16.66%;
+  height: 0.5rem;
+  background: var(--lilac);
+}
+
+.track__stop {
+  position: relative;
+  font-weight: 700;
+}
+
+.track__stop::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -2.25rem;
+  inset-inline-start: calc(50% - 0.75rem);
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--white);
+  transform: skewX(calc(var(--dir) * -16deg));
+}
+
+.track__money {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--at, 83.33%);
+  padding: 0.35rem 1rem;
+  background: var(--money, var(--orange));
+  color: var(--ink);
+  font-size: clamp(1.125rem, 0.8rem + 1.6vw, 2rem);
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(calc(var(--dir) * -50%));
+  transition:
+    inset-inline-start 700ms var(--ease),
+    background-color 300ms ease;
+}
+
+.track[data-state='pending'] {
+  --at: 66%;
+  --money: var(--salmon);
+}
+
+.track[data-state='rejected'] {
+  --at: 16.66%;
+  --money: var(--white);
+}
+
+.status__body {
+  max-width: 40rem;
+  min-height: 5em;
+  margin-block-start: 2.5rem;
+  font-size: var(--text-l);
+}

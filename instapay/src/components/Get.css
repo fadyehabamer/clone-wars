@@ -1,0 +1,80 @@
+.get {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --focus: var(--ink);
+}
+
+.get__photo {
+  width: 100%;
+  height: 60vw;
+  object-fit: cover;
+}
+
+.get__panel {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  padding: 3rem var(--gutter);
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.get__mark {
+  width: 5rem;
+}
+
+.get__mark .chevrons__a {
+  fill: var(--purple);
+}
+
+.get__mark .chevrons__b {
+  fill: var(--white);
+}
+
+.get__panel > p {
+  font-size: var(--text-l);
+}
+
+.get__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
+}
+
+.get__panel .get__note {
+  font-size: var(--text-s);
+}
+
+@media (min-width: 900px) {
+  .get {
+    display: grid;
+    min-height: 42rem;
+  }
+
+  .get__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    height: 100%;
+  }
+
+  .get__panel {
+    align-content: center;
+    width: min(62%, 60rem);
+    padding-inline-end: 16%;
+    background: none;
+  }
+
+  .get__panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--orange);
+    clip-path: polygon(0 0, 80% 0, 100% 49%, 78.5% 100%, 0 100%);
+    transform: scaleX(var(--dir));
+  }
+}

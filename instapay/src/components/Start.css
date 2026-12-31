@@ -1,0 +1,24 @@
+.start {
+  padding-block-end: 0;
+}
+
+.start__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2rem;
+  margin-block-start: 2rem;
+}
+
+.start__number {
+  color: var(--orange);
+  font-size: 6rem;
+  font-weight: 1000;
+  font-style: oblique var(--lean);
+  line-height: 1.2;
+}
+
+.start__steps h3 {
+  font-size: var(--text-xl);
+  font-weight: 850;
+  line-height: 1.4;
+}

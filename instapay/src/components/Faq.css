@@ -1,0 +1,32 @@
+.faq__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.faq details {
+  border-block-end: 2px solid var(--mist);
+}
+
+.faq summary {
+  padding-block: 1.1rem;
+  font-size: var(--text-l);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.faq summary:hover {
+  color: var(--lilac);
+}
+
+.faq details p {
+  max-width: 40rem;
+  padding-block-end: 1.5rem;
+  padding-inline-start: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .faq__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+}

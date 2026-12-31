@@ -1,0 +1,76 @@
+.bills {
+  background: var(--purple);
+  color: var(--white);
+  --focus: var(--white);
+}
+
+.bills__list {
+  display: grid;
+  margin-block: 2.5rem;
+}
+
+.bills__list button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.bills__name {
+  position: relative;
+  font-size: clamp(2.25rem, 1.4rem + 4vw, 4.75rem);
+  font-weight: 900;
+  line-height: 1.35;
+  transition: font-style 260ms var(--ease);
+}
+
+.bills__list button:hover .bills__name,
+.bills__list button[aria-pressed='true'] .bills__name {
+  font-style: oblique var(--lean);
+}
+
+.bills__name::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 54%;
+  inset-inline: -0.1em;
+  height: 0.09em;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease);
+}
+
+:root[dir='rtl'] .bills__name::after {
+  transform-origin: right;
+}
+
+.bills__list button[aria-pressed='true'] .bills__name::after {
+  transform: scaleX(1);
+}
+
+.bills__amount {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bills__list button[aria-pressed='true'] .bills__amount {
+  color: var(--salmon);
+}
+
+.bills__foot {
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--text-l);
+}
+
+.bills__left {
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
