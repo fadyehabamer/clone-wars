@@ -2,6 +2,8 @@
 
 An unofficial redesign concept of the InstaPay Egypt home page, built for practice. It is not affiliated with or endorsed by InstaPay, the Egyptian Banks Company (EBC) or the Central Bank of Egypt. It collects nothing and moves no money.
 
+Live: [instapay-concept.vercel.app](https://instapay-concept.vercel.app)
+
 Stack: React 19, TypeScript, Vite, hand-written CSS (no CSS framework).
 
 ## Run it
@@ -54,7 +56,7 @@ Add `?lang=en` or `?lang=ar` to a link to choose the language.
 
 The InstaPay name and logo belong to their owner. The SVG wordmark was traced from the artwork on the official site. Bank logos are from the same site and belong to each bank.
 
-Photos are from Wikimedia Commons, resized and cropped. The people in them have no connection to InstaPay.
+Photos are from Wikimedia Commons, resized and cropped. A phone number painted on the cart in `seafront.webp` is blurred. The people in them have no connection to InstaPay.
 
 | File | Author | Licence |
 | --- | --- | --- |

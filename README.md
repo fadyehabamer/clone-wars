@@ -7,6 +7,7 @@ Front pages of famous websites, redesigned for practice. One folder per site, ea
 | # | Site | Live | Stack | Folder |
 | --- | --- | --- | --- | --- |
 | 01 | Real Madrid | [real-madrid-concept.vercel.app](https://real-madrid-concept.vercel.app) | React 19, TypeScript, Vite, hand-written CSS | [real-madrid](real-madrid) |
+| 02 | InstaPay | [instapay-concept.vercel.app](https://instapay-concept.vercel.app) | React 19, TypeScript, Vite, hand-written CSS | [instapay](instapay) |
 
 [![The Real Madrid redesign: the next match set in very large type above a stadium photo cut into four bands](hub/previews/real-madrid.jpg)](https://real-madrid-concept.vercel.app)
 
@@ -17,6 +18,7 @@ index.html        the index page that lists every clone
 hub/              its styles, script, font, previews and the list itself (clones.js)
 scripts/          add-clone.sh, which sets up hosting for a new folder
 real-madrid/      a clone: its own package.json, README and Vercel project
+instapay/         another one
 ```
 
 Each clone is a separate project on Vercel that builds from its own folder, and the index page is one more project that serves only `index.html` and `hub/`. All of them deploy when `main` is pushed. A push that does not touch a folder skips that folder's build.

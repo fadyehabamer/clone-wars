@@ -21,4 +21,15 @@ window.clones = [
     stack: 'React 19, TypeScript, Vite, hand-written CSS',
     added: '2026-12-25',
   },
+  {
+    name: 'InstaPay',
+    folder: 'instapay',
+    live: 'https://instapay-concept.vercel.app',
+    original: 'https://www.instapay.eg',
+    preview: 'hub/previews/instapay.jpg',
+    alt: 'The Arabic words for sent and arrived in very large type, on purple and orange, with the double chevron of the InstaPay logo between them',
+    idea: 'The front page as one transfer: sent on one side, arrived on the other. Arabic first, with a fee calculator, a bill splitter, a shop sign maker and a scam quiz.',
+    stack: 'React 19, TypeScript, Vite, hand-written CSS',
+    added: '2026-12-31',
+  },
 ]
